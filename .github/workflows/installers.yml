@@ -1,0 +1,36 @@
+name: Installers
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bash:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: bash -n install.sh
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PowerShell 7 offline tests
+        shell: pwsh
+        run: ./tests/install.Tests.ps1
+      - name: Windows PowerShell 5.1 offline tests
+        shell: powershell
+        run: ./tests/install.Tests.ps1
+      - name: Native Windows CodeHealth smoke test (uses GitHub releases)
+        shell: pwsh
+        run: ./tests/windows-smoke.ps1
