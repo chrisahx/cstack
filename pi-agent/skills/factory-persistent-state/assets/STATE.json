@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "workflow_id": null,
+  "objective": null,
+  "status": "planning",
+  "updated_at": null,
+  "repository": {
+    "primary_checkout": null,
+    "feature_branch": null,
+    "initial_commit": null
+  },
+  "plan": {
+    "version": 0,
+    "path": "PLAN.md",
+    "snapshot": null,
+    "sha256": null,
+    "approval": null
+  },
+  "tasks": {},
+  "pending_operation": null,
+  "last_operation": null,
+  "blockers": [],
+  "feature_verification": null
+}
