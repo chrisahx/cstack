@@ -95,19 +95,3 @@ installer also downloads and executes CodeHealth's upstream installer from `main
   updated, and CodeHealth may already have updated. Errors identify the failed
   stage; fix the issue and rerun. No overall success is reported on failure.
 
-## Installer tests
-
-Tests use temporary directories and mocked downloads, not your actual Pi setup:
-
-```bash
-python3 -m unittest discover -s tests -p 'test_*.py' -v
-```
-
-```powershell
-pwsh -NoProfile -File tests/install.Tests.ps1
-```
-
-GitHub Actions runs the offline tests on Linux/macOS and Windows (PowerShell 7
-and Windows PowerShell 5.1). On Windows it also runs `tests/windows-smoke.ps1`,
-which downloads the real CodeHealth release and tests installation/reinstallation
-in a temporary directory.
