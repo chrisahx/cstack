@@ -4,7 +4,7 @@ These are inspection patterns, not a script or authorization to mutate Git. Adap
 
 ## Before dispatch and after report
 
-Verify canonical primary checkout and registered task worktree, repository identity (including the resolved common Git directory), task branch, expected base/candidate IDs, candidate object existence, base ancestry, exact HEAD and worktree cleanliness. Ensure there are no active writers. Example read-only commands, with variables populated from verified state:
+Verify canonical primary checkout and registered task worktree, repository identity (including the resolved common Git directory), task branch, expected base/candidate IDs, candidate object existence, base ancestry, exact HEAD and worktree cleanliness. Verify the actual selected gate: regular human acceptance or darkmode autonomous_gate bound to startup authority, with human_approval null in darkmode. Prove the candidate's full tree equals the selected verified snapshot, including intended new files, deletions and modes. A clean candidate alone establishes neither authority nor independent correctness. Ensure there are no active writers. Example read-only commands, with variables populated from verified state:
 
 ```bash
 git -C "$primary" worktree list --porcelain
@@ -33,7 +33,7 @@ Verify command success, compute SHA-256 using an available trusted local utility
 
 ## Test evidence
 
-Supply commands, working directory/snapshot, tested commit, actual exit status, relevant output or accessible logs, environment prerequisites and skips. If tests ran before committing, establish that the tested content is the committed candidate or rerun appropriate checks with authorization. Label builder-supplied evidence versus orchestrator-reproduced evidence. Record any explicit human exceptions tied to the candidate. A reviewer can evaluate this evidence but cannot claim to have executed the tests. Additional checks may be delegated to the builder or run by the orchestrator in an appropriate authorized environment; if they change the candidate, repeat both approvals.
+Supply commands, working directory/snapshot, tested commit, actual exit status, relevant output or accessible logs, environment prerequisites and skips. If tests ran before committing, establish that the tested content is the committed candidate or rerun appropriate checks with authorization. Label builder-supplied evidence versus orchestrator-reproduced evidence. Record any explicit human exceptions tied to the candidate. A reviewer can evaluate this evidence but cannot claim to have executed the tests. Additional checks may be delegated to the builder or run by the orchestrator in an appropriate authorized environment; if they change the candidate, repeat the selected mode-specific gate and fresh independent review.
 
 ## Review record
 

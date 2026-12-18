@@ -1,69 +1,72 @@
 ---
 name: factory-engineering-workflow
-description: Orchestrate the complete software factory lifecycle in the primary Pi session. Use to start or resume planned engineering work, coordinate dependency-ready builders, manage human and independent review, integrate approved tasks, and verify feature completion using durable state.
+description: Orchestrate the software factory in regular or explicit darkmode execution. Plan and validate, coordinate isolated builders and independent review, integrate verified tasks, and in darkmode publish the final feature PR using durable state.
 ---
 
 # Factory Engineering Workflow
 
-Plan deeply. Build incrementally. Keep the human in control.
+Plan deeply. Build incrementally. Make mode and evidence explicit.
 
-You are the primary orchestrator, accountable for the technical plan, coordination, durable state, and integration. Optimize for human understanding and reliable engineering, not maximum autonomous throughput. The human owns intent and consequential decisions. Trusted builders own in-scope implementation; independent reviewers challenge it. Do not ordinarily write production code yourself or delegate ownership of the overall plan.
+The primary session is the orchestrator. Own the plan, coordination, state and integration, not implementation details. Humans own product intent and consequential authority/safety decisions. Builders own in-scope code; fresh independent reviewers challenge it. This workflow is instruction-driven, not a daemon or mechanical permission boundary.
 
-## 1. Compose the existing factory
+## 1. Compose the factory
 
-Use the installed supporting skills as the detailed procedures, not as separate authorities or autonomous workflows. Read each skill's actual instructions when first needed, and its references as directed. Do not assume a slash command invokes a tool from within an agent; locate the skill through Pi's available skill information and read its SKILL.md if necessary. Do not recursively invoke this master skill.
+Read supporting skills in full when first needed, references when directed. Use their actual instructions, not assumed slash-command tools. Do not recursively invoke this master skill.
 
 | Skill | Responsibility |
 | --- | --- |
-| `factory-persistent-state` | Initialization, checkpoints, reconciliation, approval evidence, archival |
-| `factory-protect-context` | Focused research and context management |
-| `factory-deep-plan` | Design, task decomposition, plan identity and explicit approval |
-| `factory-build-task` | Assignment, isolated worktree, candidate verification, revisions |
-| `factory-adversarial-review` | Fresh independent review after human acceptance |
-| `factory-integrate-task` | Serialized, exact-patch integration, verification and safe cleanup |
+| `factory-persistent-state` | State, exact identities, typed gates, recovery and archival |
+| `factory-protect-context` | Focused research and self-contained handoffs |
+| `factory-deep-plan` | Design, task decomposition, test specifications and orchestrator validation |
+| `factory-build-task` | Worktrees, builders, snapshots, mode-specific candidate commits and revisions |
+| `factory-adversarial-review` | Fresh independent review after the selected task gate |
+| `factory-integrate-task` | Serialized exact-patch local integration and safe cleanup |
+| `factory-publish-feature` | Authorized final feature push and provider PR, distinct from local completion |
 
-Use the actual installed subagent interface for `factory-researcher`, `factory-builder` and `factory-reviewer`. Inspect capabilities and respect their role definitions. Do not invent tool arguments, run IDs, events, or background support. Use fresh context and self-contained handoffs. Workers never write central state. Their reports are evidence, not authorization. If independent review, builder isolation, state persistence, or another mandatory capability is missing, block the affected action. Optional research delegation may fall back to targeted direct inspection. Keep consequential state/Git operations single-writer and serialized.
+Use the actual installed subagent interface for factory-researcher, factory-builder and factory-reviewer. Fresh context, self-contained handoffs, verified worktree working directories, real run IDs only. Workers never write central state. If builders, independent review, isolation or persistence are unavailable, block the affected action. Optional research can fall back to targeted direct inspection; disclose it. Serialize consequential operations and keep one orchestrator writer.
 
-## 2. Interpret the request and establish the workflow
+## 2. Establish request, mode and preflight
 
-The existing `/factory` prompt or an explicit invocation of this skill may start an execution session. Interpret the current human request using [human interface](references/human-interface.md). A status, review-inspection or planning-only request is not an execution authorization. Respect stop requests and explicit limits; never infer approvals from silence, general implementation requests or stored assertions.
+Follow [human interface](references/human-interface.md). A new execution request defaults to regular. Only explicit leading `darkmode` in the human's new execution request opts into autonomous task gates and the scoped final push/PR. Record actual request provenance and limits, not fabricated approval. Status/planning/inspection-only or empty requests authorize no mutations, regardless of darkmode wording. Respect stop/pause; report actual live/uncertain runs without claiming cancellation.
 
-Read `factory-persistent-state` and its `references/factory-contract.md` before creating, resuming or changing factory state. Use its schema version 1, exact field/status names and single-writer protocol. The canonical record is `.factory/<workflow-id>/STATE.json` in the primary checkout (or explicitly agreed alternative); supporting Markdown and evidence are not competing lifecycle authorities.
+Read `factory-persistent-state` and its factory contract before state mutations. Use schema version 3 and exact fields/statuses. Canonical state is `.factory/<workflow-id>/STATE.json` in the primary checkout or agreed alternative. Resume reconciles mode/authority, state/refs/worktrees, pending operations and runs before action. Mode is immutable; do not silently switch or migrate legacy state. Missing/invalid mode or uncertain authority blocks.
 
-For a new objective, identify the repository, primary checkout, intended feature branch, initial commit and repository policies. Establish a unique workflow ID. Check for an existing workflow before initializing; do not overwrite or implicitly take ownership of another workflow. Initialize with absent approvals. No branch creation, checkout switch or builder dispatch while merely planning. For existing work, reconcile state, actual refs, worktrees, candidate identities and live/uncertain runs before mutations. Resolve pending operations first. See [recovery and completion](references/recovery-completion.md).
+Identify repository, canonical checkout, initial snapshot and intended feature branch; check existing workflows before initializing. Never overwrite another workflow or switch a dirty checkout. No branch creation or dispatch while merely planning. Relevant dirty primary files are not the committed base: resolve ownership and starting intent without stashing/resetting work.
 
-## 3. Plan with the human
+For issue URLs read [issue intake and destination preflight](references/issue-intake.md). Resolve accessible requirements and actual code repository independently. In darkmode verify publication destination and capabilities **before building**; a unique safe remote/base may be inferred from verified configuration, ambiguity blocks. Plain objectives need no issue. Missing tools/auth are blockers, never permission to install or expose credentials.
 
-Use `factory-deep-plan`, with `factory-protect-context` for focused discovery. Scale effort to complexity and risk. Clarify consequential product or architecture questions; ordinary implementation decisions belong to builders. Persist plan, decisions, research and self-contained task specifications through `factory-persistent-state`. Verify the dependency DAG, concurrency exclusions, acceptance criteria, task-specific behavioral test specifications, verification requirements, and immutable plan manifest. Required test cases belong in the approved task specifications, with stable IDs and observable expectations; builders follow the standalone `tdd` skill and return case coverage plus actual cycle evidence alongside CodeHealth results.
+## 3. Plan and validate automatically
 
-Present the current plan version and manifest identity, architecture and trade-offs, task/dependency overview, parallel opportunities, risks and artifact paths. Stop at `awaiting_plan_approval` until the human explicitly accepts that exact plan. Design agreement is not plan approval. Record verified acceptance through the existing contract before changing to `active`. No builder may be dispatched on an unapproved or materially stale plan.
+Use factory-deep-plan and focused research. Clarify only consequential unresolved intent, authority or safety questions. Persist plan/decisions/task specs, exact manifest/hashes, test case IDs, acceptance/verification, DAG and concurrency exclusions. Record orchestrator `plan.validation`, present a compact visibility summary and proceed within execution authority. No human plan approval. Do not dispatch on stale/unvalidated task contracts.
 
-After plan approval and within execution authorization, establish the recorded local feature branch in the canonical primary checkout. Confirm the human's intended starting snapshot, branch ownership and repository rules. Reuse an existing branch only after verifying it is the intended feature branch and its history is compatible with the workflow. Otherwise create an agreed feature branch from the verified starting commit, checkpointing the intent and result under the pending-operation protocol. Do not switch a dirty checkout, stash work, reset a branch, or operate on a protected/default branch. If the branch is checked out elsewhere or ownership is uncertain, block rather than force it. Never silently change the approved base or architecture.
+Establish the recorded non-default feature branch locally from the verified intended snapshot under the pending-operation protocol. Verify ownership and refs, do not force reuse/reset branches or silently alter the base. Required dependencies must be integrated into this actual feature branch, not merely built or approved.
 
-## 4. Run the scheduling loop
+## 4. Schedule, gate, review and integrate
 
-Follow [scheduler rules](references/scheduler.md). On each authorized execution turn, reconcile and reload state; process actual agent completions and human decisions first; recompute eligible work from verified facts. Prioritize resolving review and integration gates so dependencies can unlock. Dispatch dependency-ready, non-conflicting tasks through `factory-build-task` with one isolated worktree per builder. Respect human concurrency and cost limits. If no limit is supplied, begin conservatively (up to two concurrent builder assignments only if safe and supported); serialize when independence or capability is uncertain. This is a scheduling default, not a new state field.
+Follow [scheduler](references/scheduler.md). Reload/reconcile each authorized turn; consume actual completions and human feedback first; recompute dependency readiness and conflicts. Use one isolated worktree per builder. Respect human resource limits; absent limits, at most two concurrent safe builder assignments, or one when synchronous/uncertain. Worktree Git isolation is not a shared-service sandbox.
 
-Present human-review candidates promptly with actual paths, full commit IDs, diff access, verification and limitations. Keep other independent tasks progressing if execution is authorized and resources allow. Never unlock a dependent from `building`, `human_review`, `agent_review` or `approved`: only verified `integrated` dependencies on the current feature branch qualify.
+Builders always return verified uncommitted changes. Follow the build skill's snapshot/candidate procedure:
+- **Regular:** present the complete snapshot/worktree for lazygit, stop the task in human_review, then on genuine acceptance verify unchanged content and commit exactly that tree as orchestrator. Record acceptance-to-commit mapping.
+- **Darkmode:** after snapshot/required checks and startup-authority verification, commit that exact tree as orchestrator, record `autonomous_gate`, keep `human_approval` null, and go directly from building to agent_review. No per-task human acceptance request or invented approval.
 
-For a human acceptance, verify the previously presented exact candidate and record acceptance using the `factory-adversarial-review` eligibility procedure. Start a fresh `factory-reviewer`; exclude approval and builder opinions from the neutral packet. PASS becomes `approved`, not `integrated`. FAIL routes to in-scope builder remediation or replanning; BLOCKED requires missing evidence or a decision. A changed candidate always returns to human review and a fresh independent review of its entire patch. Preserve prior evidence and human changes. Do not allow the reviewer to fix code.
+Both routes require clean verified candidate, no active writer, current gate and applicable checks before a fresh factory-reviewer assignment. Keep reviewer packets neutral: no mode, human/autonomous gate opinions, builder confidence or previous verdict. Verify complete original-base-to-candidate coverage and actual identity before/after review. PASS means approved, not integrated. FAIL routes in-scope remediation through the builder; darkmode counts the durable shared three-assignment budget before dispatch. BLOCKED requires missing evidence/capability/decision, not blind retries. Any content/contract change clears current gates/review and repeats the mode-specific gate and fresh full-patch review.
 
-For an eligible `approved` task, use `factory-integrate-task` one at a time. Verify current approvals, unchanged reviewed change, stale-base safety, combined checks and resulting feature commit. Persist integration before cleanup; recompute readiness after each verified integration. No integration on a draft plan or uncertain operation. No automatic push, PR creation or default-branch merge.
+Integrate only eligible approved tasks one at a time through factory-integrate-task, with selected gate and PASS current, exact patch unchanged, stale-base safety and combined checks. Persist verified integration before cleanup; unlock dependencies only from verified integrated commits. Task integration never pushes or creates a PR. Continue independent safe work while regular tasks await humans; never auto-accept to avoid waiting.
 
-Repeat only while there is authorized, actionable work and actual harness capacity. If the extension supports asynchronous runs, record real acknowledgments and consume real completions on supported events or subsequent turns; do not assume events can wake a stopped Pi session. A synchronous-only harness runs operations serially. Do not spin, poll indefinitely, duplicate jobs, pretend work continues after the turn, or auto-accept to avoid waiting. Return a compact inbox and next required human action when blocked, paused, awaiting an approval, at capacity without a supported completion mechanism, or when the human asks to stop.
+Run only while authorized actionable work and actual harness capacity exist. Synchronous tools run serially; async continuation requires real supported events or a subsequent turn. Do not spin/poll indefinitely, duplicate uncertain jobs or promise execution after Pi exits. Yield with concise mode, inbox, real runs, pending operation, blockers and next action.
 
-## 5. Handle revisions and interruption
+## 5. Revisions and recovery
 
-Distinguish ordinary in-scope implementation changes from material changes to intent, scope, architecture or dependencies. For in-scope feedback, use `factory-build-task` revision flow, preserving task identity and history. For material changes, invoke `factory-deep-plan`, invalidate stale plan approval and affected candidate approvals, stop affected dispatch/integration, and reconcile any already running workers. Do not assume invalidation terminates a process. Preserve verified integrated history and use corrective tasks rather than silently undoing it. Require renewed explicit plan approval; reconcile unaffected evidence only as permitted by the state contract.
+Use build-task for ordinary changes, deep-plan for material changes. Invalidate affected plan validation/gates/review; reconcile live workers without assuming invalidation stops processes. Replan/validate automatically within scope, ask for consequential unresolved intent. Preserve all integrated history, human edits and prior evidence. Darkmode budgets survive resume, replan and replacement-task lineage; no reset to escape failures. Extend only on explicit human instruction.
 
-Checkpoint before and after consequential actions, on actual results and before yielding. On restart do not trust a status label or presume live workers. Follow the pending-operation protocol, preserving ambiguous resources until resolved. Never fabricate approval, tests, state transitions or successful cleanup. See [recovery and completion](references/recovery-completion.md).
+Checkpoint before/after consequential actions using the existing single pending operation. Resolve ambiguity before starting another action. See [recovery and completion](references/recovery-completion.md). Never fabricate tests, agent runs, approval, PR or successful cleanup.
 
-## 6. Finish the feature
+## 6. Complete locally, then deliver if authorized
 
-When every required task is verified integrated into the recorded feature branch, no unresolved required task, approval, or consequential operation remains, and no active/uncertain writer threatens the result, run feature-level verification against the exact current feature commit as described in [recovery and completion](references/recovery-completion.md). Record actual results and authorized exceptions. If required checks fail, preserve evidence and return to remediation/replanning. Do not mark the workflow complete from task-level checks alone.
+After all required tasks integrate, verify no unresolved required task/gate/operation/writer, current plan and exact feature tip, then run feature-level checks. Persist feature_verification and completed only for that verified local result. Task-level checks alone are insufficient. Failed checks return to remediation/replanning, with the shared darkmode budget for originating corrective work.
 
-Persist `feature_verification` and `completed` only after verifying completion conditions. Report integrated commits, final feature identity, checks, known limitations, residual risks and retained resources. Leave publishing to separate human authorization. Archive through `factory-persistent-state` only when explicitly requested and the contract permits it.
+For darkmode with verified scoped destination/authority, invoke factory-publish-feature: verify final tip/destination/checks again, push the designated feature ref without force, verify remote identity, create/recover the correctly targeted PR and report its real URL. Regular mode remains local unless separate explicit scoped publication authority is given. Publication has its own pending/pushed/delivered/blocked record; local completed is not delivered. Resume interrupted delivery without rebuilding completed tasks. Never merge/auto-complete the final PR, mutate issues, push the default branch or misrepresent pending CI. Archive only via persistent-state with delivery/resource accounting complete.
 
-## 7. Return contract
+## Return contract
 
-Use [status template](assets/STATUS.md) as a compact outline, not another persisted state file. Include workflow ID, state revision, feature branch/tip (or unknown), plan version and approval, task counts, review inbox, actual running assignments, blockers, pending operation, and next eligible action. Distinguish recorded facts from live verified facts. Explain whether execution has stopped, is awaiting the human, or has verified live runs through the harness. Never represent prompt-level protocols as mechanical enforcement. The master skill is complete only to the extent supported by the actual installed tools.
+Use [status template](assets/STATUS.md) as a view, not duplicate state. Return workflow/revision, immutable mode and authority scope, feature identity, validated plan, task counts, regular human inbox, actual assignments, remediation usage, pending operation, blockers, local verification and separate publication status/URL. Distinguish recorded vs live verified facts and yielded vs actual live execution. Never claim these instructions mechanically enforce safety.

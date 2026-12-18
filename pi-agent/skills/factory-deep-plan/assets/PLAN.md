@@ -1,6 +1,6 @@
 # <Feature / objective>
 
-> Draft template. Replace placeholders, remove irrelevant sections, and keep lifecycle status in STATE.json. The orchestrator records the actual plan identity and approval separately.
+> Draft template. Replace placeholders, remove irrelevant sections, and keep lifecycle status in STATE.json. The orchestrator records actual plan identity and validation separately. Validation permits automatic execution within authority; regular human acceptance is per task before its candidate commit; explicit darkmode uses autonomous gates and fresh independent review.
 
 ## Intent and outcome
 - Problem and motivation:

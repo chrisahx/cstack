@@ -3,8 +3,9 @@
 ## Identity
 - Workflow / state revision:
 - Task ID / specification SHA-256:
-- Approved plan version / manifest SHA-256:
-- Human acceptance evidence:
+- Validated plan version / manifest SHA-256 / validation evidence:
+- Execution mode / actual authority / selected human or autonomous gate:
+- Verified snapshot tree / exact snapshot-to-candidate mapping:
 - Independent PASS report reference:
 - Reviewed base commit:
 - Reviewed candidate commit:
@@ -51,4 +52,4 @@
 - Outstanding cleanup operations or blockers:
 
 ## Next safe action
-- 
+- <next safe action>

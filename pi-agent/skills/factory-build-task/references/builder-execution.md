@@ -12,11 +12,11 @@ Read both configured `tdd` and `codehealth` skills before implementation on ever
 
 Understand the relevant existing behavior, interfaces, invariants and tests. Implement the simplest complete in-scope solution consistent with repository conventions. Use your judgment; proposed touchpoints are guidance unless declared hard constraints. Include tests and documentation where necessary. Avoid unrelated refactors, formatting churn, speculative abstractions and scope expansion. Fix problems caused by your change; report unrelated problems. Escalate material architecture, contract, dependency, scope and risk changes. Do not delegate or edit factory state.
 
-## Verify and commit
+## Verify and leave changes uncommitted
 
 Inspect tracked and untracked changes, staged and unstaged diffs, and the complete original-base-to-candidate change. Run the task's required checks and appropriate regression/negative-path tests. Report exact commands, exit results, and what they actually establish. Never weaken tests to make them pass, claim unrun checks, or assume an environmental failure is harmless. If checks cannot run, report why and return INCOMPLETE or BLOCKED unless the orchestrator conveys an explicit human-authorized exception for the relevant check and candidate. Re-run checks if later edits affect the tested result.
 
-Stage only intended task files, inspecting the staged diff and checking for unintended generated files, operational state or secrets. Create a local logical commit on the assigned task branch. A revision may need additional commits: preserve previously reviewed commits and report the entire base-to-tip range. Do not amend reviewed history, push, merge, integrate, reset, delete worktrees or approve your work. Verify the final full commit IDs, branch and clean worktree. If checks run before committing, establish that the committed content matches the tested content and note any hook-induced changes; reverify if needed.
+Leave intended changes uncommitted, preserving staging and human edits, so the human can inspect files in lazygit. Do not create a commit or stage/rearrange files just for handoff. Inspect all intended new/deleted files and staged/unstaged changes for generated artifacts, operational state or secrets. Preserve existing candidate commits on revisions and report the complete original-base-to-working-tree change. Never amend history, push, merge, integrate, reset, delete worktrees or approve your work. Verify full original base and starting HEAD IDs, branch and exact local changes. Only the orchestrator may commit using `references/review-snapshot.md` from the build skill: after genuine regular human acceptance or verified darkmode readiness under startup authority. Builders never commit, fabricate acceptance or choose modes.
 
 ## Return the existing builder report
 
@@ -24,10 +24,10 @@ Stage only intended task files, inspecting the staged diff and checking for unin
 - **Task ID:** assigned identifier
 - **Implementation summary:** what changed and why
 - **Changed files:** relevant paths and purpose
-- **Decisions and deviations:** ordinary choices and any deviation from the approved plan
+- **Decisions and deviations:** ordinary choices and any deviation from the orchestrator-validated plan
 - **Acceptance criteria:** evidence per criterion, including missing evidence
 - **Verification:** exact commands, results, failures, skips and exception reference if any; TDD case-to-test mapping, observed red/green commands and failure reasons, regression/refactor checks, added cases, already-satisfied/post-implementation coverage and limitations; CodeHealth scope, passes, findings, exclusions and blockers as required by its skill
-- **Git:** absolute worktree, branch, full original base, candidate or actual range, worktree cleanliness
+- **Git:** absolute worktree, branch, full original base and starting HEAD, intended changed/new/deleted files, staged/unstaged status and tested content identity; no new candidate commit
 - **Remaining concerns:** risks, blockers and next action
 
-READY_FOR_REVIEW requires committed intended changes, a clean worktree and required verification passed or an explicit documented exception. BLOCKED means an unresolved prerequisite or decision prevents safe progress. INCOMPLETE means implementation or verification is unfinished. Stop after the report. Never record central lifecycle state yourself.
+READY_FOR_REVIEW requires complete intended uncommitted changes, no ongoing writer, and required verification passed or an explicit documented human-authorized exception for the exact content. A dirty task worktree is expected; the builder is forbidden to commit in either mode. The orchestrator owns selected gates and darkmode budget accounting. BLOCKED means an unresolved prerequisite or decision prevents safe progress. INCOMPLETE means implementation or verification is unfinished. Stop after the report. Never record central lifecycle state yourself.

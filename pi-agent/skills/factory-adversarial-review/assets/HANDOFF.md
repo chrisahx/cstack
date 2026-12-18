@@ -3,12 +3,12 @@
 Review operation: <unique operation ID>
 Workflow: <workflow ID>
 
-## Approved intent
+## Planned intent (orchestrator-validated)
 - Plan version and manifest SHA-256: <actual identity>
 - Task specification SHA-256: <actual identity>
 - Task specification: <full text or verified readable absolute path>
 - Acceptance criteria: <exact criteria or precise reference in supplied spec>
-- Behavioral test specification: <exact approved cases and stable IDs, or precise accessible task reference; include justified non-behavioral validation>
+- Behavioral test specification: <exact validated task cases and stable IDs, or precise accessible task reference; include justified non-behavioral validation>
 - Relevant architectural decisions, constraints and repository instructions: <contents or accessible references>
 
 ## Candidate evidence

@@ -82,6 +82,80 @@ binary and C# native libraries are exercised before replacing its installation.
 Checksums detect corrupted downloads, not a compromised GitHub account. The Bash
 installer also downloads and executes CodeHealth's upstream installer from `main`.
 
+## Using the factory
+
+Open Pi in the Git repository you want to work on. The factory needs the
+compatible subagent runtime described above, Git, and the project's test tools.
+Start or inspect a workflow with:
+
+```text
+/factory Implement session validation
+/factory status
+/factory resume <workflow-id>
+```
+
+The **regular workflow** (default) plans automatically, builds tasks in isolated
+worktrees, and leaves each task's changes **uncommitted** for review.
+Open lazygit in the worktree path provided by the agent, review the files, then
+reply `accept T001` or `revise T001 <feedback>`. After acceptance, the orchestrator
+commits exactly the reviewed content, obtains independent review, and integrates
+into the local feature branch. It does not automatically push or create a PR.
+You can say `stop` to stop new actions and later resume the recorded workflow.
+
+### Darkmode
+
+Opt in explicitly for a new workflow, using an objective, GitHub issue or Azure
+DevOps work item:
+
+```text
+/factory darkmode https://github.com/OWNER/REPO/issues/123
+/factory darkmode https://dev.azure.com/ORG/PROJECT/_workitems/edit/123
+```
+
+Darkmode skips per-task human acceptance, but retains verification and fresh
+independent review. It revises and integrates tasks into a feature branch, runs
+final checks, then pushes that branch and creates a PR—**never merging the final
+PR automatically**. The final PR is your review/merge gate. Regular mode remains
+the default; `/factory resume <workflow-id>` retains the recorded mode and scope.
+Mid-workflow mode switching is not supported.
+
+Issue intake and publishing need authenticated, already-installed provider tools
+or equivalent harness capabilities: `gh` for GitHub, or Azure CLI with Azure DevOps
+support. The agent verifies the code repository, remote and PR target before
+building in darkmode; the issue provider need not match the code host. Initial
+URL support covers github.com issues and dev.azure.com work items/Repos;
+Enterprise, legacy hosts and cross-repository forks require verified support,
+not guessed mappings. Tools and credentials are not installed automatically.
+
+Darkmode stops on missing access, unsafe ambiguity, required-check failures it
+cannot resolve, or its default limit of **three automatic remediation assignments
+per task** after the initial candidate. The limit survives resume/replanning.
+It does not fabricate human approval, waive checks, force-push, modify issue
+status or enable auto-merge. Local feature completion and PR delivery are reported
+separately, so interrupted publishing can resume without rebuilding tasks.
+
+This is a set of agent instructions, not a background service or mechanically
+enforced permission system. Execution depends on the active Pi session and
+subagent runtime. Existing v1/v2 workflow state needs explicit migration and is
+never silently converted to darkmode. Reload/restart Pi after updating the
+installed configuration; editing this checkout alone does not update `~/.pi/agent/`.
+See the [plan](docs/factory-darkmode-plan.md) and
+[validation report](docs/factory-validation.md) for scope and known limitations.
+
+### Validate changes to the factory
+
+Developer checks require Python 3 and Git; they do not contact hosting providers:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+On Windows use `py -3 -m unittest discover -s tests -v`; POSIX-specific checks are
+explicitly skipped there. Static instruction checks, disposable Git tests and
+recording CLI stubs are **not** proof of end-to-end agent behavior or live provider
+compatibility. Real regular/darkmode workflows and GitHub/Azure PR smoke tests
+still require an authorized environment and are not run by this test command.
+
 ## Update behavior
 
 - Matching cstack files are **overwritten**, including any local edits.

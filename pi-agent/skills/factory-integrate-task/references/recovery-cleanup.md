@@ -18,7 +18,7 @@ Read actual Git refs, objects, parent/tree identities, worktree registration and
 | Target advanced but tests failed or checkout is dirty | Record actual branch state and evidence, block affected work; seek authorized recovery. Do not automatically reset, revert, abort, stash or remove anything. |
 | Missing commit, conflicting approval, unexpected ref, unknown process or unverifiable journal | Preserve pending state and report uncertainty; no new consequential operations. |
 
-For a known failed integration, record the reconciled operation outcome, set `blocked` and retain resources. Once the blocker is resolved, resume only from the last verified safe gate. If code needs changing, use `factory-build-task` and invalidate candidate approvals; if the plan changes, use `factory-deep-plan` and obtain renewed approval. Do not mark an unverified feature commit integrated. Keep affected dependents blocked until the integrated result is verified and reconciled. If a target contains unverified code, suspend further dispatch/integration based on it.
+For a known failed integration, record the reconciled operation outcome, set `blocked` and retain resources. Once the blocker is resolved, resume only from the last verified safe gate. If code needs changing, use `factory-build-task` and invalidate candidate approvals; if the plan changes, use `factory-deep-plan` and record renewed orchestrator validation, without a human plan-approval gate. Do not mark an unverified feature commit integrated. Keep affected dependents blocked until the integrated result is verified and reconciled. If a target contains unverified code, suspend further dispatch/integration based on it.
 
 ## Cleanup is a separate operation
 

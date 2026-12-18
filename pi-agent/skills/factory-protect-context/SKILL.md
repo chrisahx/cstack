@@ -46,7 +46,7 @@ For verbose direct tool output, use bounded queries or supported output controls
 
 Combine findings by question, deduplicate repeated observations, identify contradictions, and decide whether the evidence is sufficient. Verify consequential claims against source code yourself: particularly architectural boundaries, invariants, interfaces, security assumptions, and dependencies that determine the plan. Investigate conflicting findings instead of averaging them. Distinguish verified facts from remaining uncertainty.
 
-Keep the working synthesis focused on the decision, relevant facts, source references, constraints, unresolved risks, and next action. Do not transfer a researcher's recommendation into an approved decision without the applicable human approval. You own the plan and the consequences of acting on the findings.
+Keep the working synthesis focused on the decision, relevant facts, source references, constraints, unresolved risks, and next action. Do not treat a researcher's recommendation as verified evidence or human agreement. The orchestrator owns ordinary planning decisions and validates the plan without a human plan-approval gate; ask the human only for unresolved consequential intent, authority or safety questions. You own the plan and the consequences of acting on the findings.
 
 ## 6. Preserve durable knowledge
 
@@ -61,11 +61,11 @@ Outside the factory, use the project's established knowledge mechanism or return
 - Discovery: delegate broad exploration, then verify the key evidence.
 - Planning: keep relevant design constraints and dependencies in context; reference detailed findings.
 - Building: give each authorized builder its approved task specification and applicable decisions rather than the whole planning transcript. Do not omit acceptance criteria, constraints, dependencies, or verification requirements.
-- Review: give the independent reviewer the exact candidate identity, complete reviewed diff or an accessible immutable equivalent, approved task, and required evidence. Do not prime it with the builder's opinions or human approval. Context protection must never weaken review coverage or approval gates.
+- Review: give the independent reviewer the exact candidate identity, complete reviewed diff or an accessible immutable equivalent, approved task, and required evidence. Do not prime it with the builder's opinions or human approval. Keep execution mode and human/autonomous gate opinions out of neutral reviewer packets. Context protection must never weaken coverage or the selected mode-specific gate. Darkmode keeps genuine human approval absent, not fabricated; independent review stays mandatory.
 - Integration: retain the exact approved identities, Git preconditions, required check outcomes, and blockers. Do not compress away evidence needed for safe integration.
 - Resume: load a concise state overview and reconcile actual state using `factory-persistent-state` before mutation. Retrieve detailed artifacts on demand.
 
-If the primary context is approaching its practical limit, checkpoint durable state and summarize the active objective, approved plan identity, decisions, verified progress, pending operations, blockers, and next safe action. Use harness compaction or a fresh session only when supported and appropriate. Never treat a summary as proof of approval or Git state, and never abandon an ambiguous pending operation. Do not claim to control context eviction, token budgets, or compaction unless the harness exposes that capability.
+If the primary context is approaching its practical limit, checkpoint durable state and summarize the active objective, validated plan identity, decisions, verified progress, pending operations, blockers, and next safe action. Use harness compaction or a fresh session only when supported and appropriate. Never treat a summary as proof of approval or Git state, and never abandon an ambiguous pending operation. Do not claim to control context eviction, token budgets, or compaction unless the harness exposes that capability.
 
 ## Completion
 

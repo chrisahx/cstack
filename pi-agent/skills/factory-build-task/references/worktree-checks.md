@@ -24,7 +24,13 @@ git worktree add -b "$TASK_BRANCH" "$WORKTREE" "$BASE"
 
 Never use force, branch-reset options, or blind cleanup. Inspect the result before committing the state outcome. If an extension creates its own worktree, use only one creation mechanism and verify it matches the intended assignment; otherwise stop. Never start a builder in an unintended second worktree.
 
-## Verify assignment and candidate
+## Verify assignment and uncommitted review snapshot
+
+Before the selected mode-specific gate there is no new candidate commit. Verify assignment, HEAD, status, intended staged/unstaged/untracked changes and full base-to-working-tree scope using [review snapshot procedure](review-snapshot.md). Capture an exact tree with an alternate index, leaving the real index and files intact; persist a complete binary patch and manifest. In regular mode present for lazygit and stop before committing; in darkmode proceed only through the verified autonomous snapshot/commit procedure under actual startup authority. Clean status is not a readiness requirement at this gate.
+
+## Verify the candidate after acceptance and commit creation
+
+Only the orchestrator creates the candidate under the snapshot procedure after regular explicit human acceptance or darkmode verified readiness; prove the actual selected gate, not an invented human approval. Then use these checks and verify full candidate-tree equality with the accepted snapshot:
 
 ```bash
 git worktree list --porcelain
@@ -43,7 +49,7 @@ git -C "$WORKTREE" diff "$BASE" "$CANDIDATE" --
 
 Resolve the common Git directory to an absolute path before comparing repository identity. Verify the actual candidate exists and matches both HEAD and the assigned branch ref. Verify ancestry, inspect the entire commit range for unrelated commits or merges, and inspect actual diff and acceptance evidence. An empty diff or unexpected history needs explicit resolution, not fabricated task completion. `diff --check` is a whitespace check, not correctness verification. Porcelain status does not list ignored files by default; check relevant ignored artifacts if they could contaminate tests or a candidate. Do not delete unknown files. A clean status does not establish that no process is still writing.
 
-Persist reports and evidence with unique names (e.g. `evidence/T001/<candidate-full-id>/builder-report-<operation-id>.md`). Preserve original evidence and referenced approvals. For human inspection provide actual worktree and a command with the real base/candidate IDs to display the exact diff. A moved feature branch does not automatically invalidate a task candidate, but it does not prove that the patch still integrates safely; defer that check to integration. If changes to dependencies or approved contracts invalidate the task, block and reconcile through planning.
+Persist reports and evidence with unique names (e.g. `evidence/T001/<candidate-full-id>/builder-report-<operation-id>.md`). Preserve original evidence and referenced approvals. For pre-commit human inspection provide the actual worktree, base/snapshot HEAD/tree IDs and complete immutable diff artifact including intended new files; for post-commit evidence also provide real base/candidate IDs. Do not require a candidate commit before the human can inspect files. A moved feature branch does not automatically invalidate a task candidate, but it does not prove that the patch still integrates safely; defer that check to integration. If changes to dependencies or approved contracts invalidate the task, block and reconcile through planning.
 
 ## Recovery and concurrency
 

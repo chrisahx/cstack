@@ -4,7 +4,7 @@
 
 ## Reviewed candidate
 - Task ID:
-- Plan version and manifest SHA-256 (supplied):
+- Validated plan version and manifest SHA-256 (supplied):
 - Task specification SHA-256 (supplied):
 - Base commit (supplied):
 - Candidate commit (supplied):

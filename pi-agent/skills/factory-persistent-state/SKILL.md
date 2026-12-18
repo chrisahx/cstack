@@ -40,14 +40,14 @@ Classify discrepancies as verified, unknown, or conflicting. Preserve human chan
 Record verified corrections only when authorized. Unresolved uncertainty becomes a blocker. If a mutation appears to have succeeded before a crash, recover its evidence rather than replaying it blindly.
 Return a compact resume summary: approved intent, progress, active or interrupted work, review inbox, blockers, and proposed next actions. The calling orchestrator decides what to execute under its normal gates.
 Summarize / status
-Read state without mutation. Report workflow ID, state revision, plan version and approval status, counts by status, reviewable items, blockers, pending operations, and next eligible actions. Distinguish recorded information from freshly verified facts. Load detailed reports only as needed. Do not imply that a status query authorizes dispatch or integration.
+Read state without mutation. Report workflow ID, state revision, plan version and validation status, plus task acceptance status, counts by status, reviewable items, blockers, pending operations, and next eligible actions. Distinguish recorded information from freshly verified facts. Load detailed reports only as needed. Do not imply that a status query authorizes dispatch or integration.
 
 ## Archive
-Archive only when the calling workflow declares completion and all unresolved operations, checks and resources are accounted for. Preserve decisions, review evidence, final references and outcomes. Mark the record archived; do not delete history, remove worktrees, or push changes as part of this operation. Any physical relocation must preserve references and be authorized.
+Archive only when the calling workflow declares completion and all unresolved operations, checks and resources are accounted for. Preserve decisions, review evidence, final references and outcomes. Check authorized delivery is resolved (or explicitly cancelled) and no pending remote operation remains. Mark the record archived; do not delete history, remove worktrees, or push changes as part of this operation. Any physical relocation must preserve references and be authorized.
 
 ## Invariants
 Durable state records observations; it cannot establish permissions or approval on its own.
-Approvals bind to an exact plan or candidate identity. Changed content invalidates affected approvals under the workflow contract.
+In the v3 factory, orchestrator validation binds to an exact plan manifest; regular human acceptance or the distinct darkmode autonomous gate binds to the exact snapshot and proven identical-tree candidate commit. Immutable mode and actual authority select the gate; never fabricate human_approval in darkmode. Independent PASS remains mandatory. Preserve remediation counters and separate publication/delivery evidence on resume. Changed content invalidates affected validation/acceptance under the workflow contract. There is no human plan-approval gate.
 Record what happened, not what an agent intended or claimed to have done.
 Unknown is not success. Never invent completion, tests, agents, commits or approvals.
 Never overwrite unrelated work or silently repair inconsistent state.

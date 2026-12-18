@@ -1,8 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "revision": 0,
   "workflow_id": null,
   "objective": null,
+  "execution_mode": "regular",
+  "execution_authority": null,
+  "source_issue": null,
+  "publication": null,
   "status": "planning",
   "updated_at": null,
   "repository": {
@@ -15,7 +19,7 @@
     "path": "PLAN.md",
     "snapshot": null,
     "sha256": null,
-    "approval": null
+    "validation": null
   },
   "tasks": {},
   "pending_operation": null,

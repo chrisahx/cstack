@@ -1,6 +1,6 @@
 ---
 name: factory-adversarial-review
-description: Coordinate an independent, evidence-based review of an explicitly human-approved software factory candidate. Use after human acceptance and before integration, or when re-reviewing a revised candidate. Verify exact approval and Git identities, delegate to a fresh read-only factory-reviewer, and persist the verdict without modifying or integrating code.
+description: Coordinate fresh independent review of a factory candidate after its regular human or darkmode autonomous gate. Verify exact mode-specific authority and Git identities, delegate to a read-only factory-reviewer, and persist the verdict without modifying or integrating code.
 ---
 
 # Factory Adversarial Review
@@ -13,9 +13,10 @@ This skill is orchestrator-facing. `factory-reviewer` performs the independent r
 
 Read `factory-persistent-state` and its factory contract before changing state. Reconcile the canonical workflow, acquire single-writer ownership under that protocol, and resolve ambiguous pending operations. Use existing state names and fields; do not create a second lifecycle or approval authority.
 
-- Verify the current approved plan manifest, referenced artifact hashes, task specification, applicable decision contents, task dependencies and any reconciliation of unchanged tasks after replanning.
-- Require explicit human acceptance of this exact task, plan version, spec hash, base commit and candidate commit. The task must be in `agent_review`, or in `human_review` with an actual, newly given acceptance to record. A review request alone is not acceptance. Silence, test success, a builder's report or a generated note cannot establish approval.
-- If recording acceptance, verify the candidate previously presented to the human is unambiguously identified and still current, with a clean worktree and no active writer. Save the actual acceptance evidence and identity through `factory-persistent-state` before transitioning `human_review -> agent_review`.
+- Verify the current orchestrator-validated plan manifest and validation evidence, referenced artifact hashes, task specification, applicable decision contents, task dependencies and any reconciliation of unchanged tasks after replanning.
+- Require task agent_review and verify immutable execution_mode and actual execution_authority. In regular mode require genuine human_approval of the exact previously presented snapshot and durable candidate-tree equality mapping; autonomous_gate must be null. A review request, silence, tests or builder report is not human acceptance.
+- In darkmode require human_approval null and a complete current autonomous_gate bound to execution authority, task/plan manifest/spec/base/snapshot/candidate/tree and applicable verification. Verify actual Git/content and provenance, not a stored label. Autonomous readiness is not independent approval.
+- If still building/human_review, return to factory-build-task/references/review-snapshot.md for the selected mode-specific gate, orchestrator commit, exact-tree verification and transition. This skill does not commit, bypass regular acceptance or manufacture it. Missing/conflicting gate or mode blocks.
 - Verify full Git object IDs, repository and worktree registration, task branch, candidate HEAD, base ancestry, clean worktree, and exact base-to-candidate patch. Check the builder's completion and verification evidence. Do not launch while another agent or human is actively changing the candidate.
 - If identity, authorization or evidence is missing, stop for this task and record the reason. Never approve a different candidate, silently refresh the diff to HEAD, or bypass the human gate. If code or reviewed intent changes, invalidate current approvals and return through the appropriate planning/build/human review gates.
 
@@ -25,7 +26,7 @@ Use [review handoff](assets/HANDOFF.md) and [review methodology](references/revi
 
 Record the diff artifact and its digest, snapshot location, and task/plan identity. Prefer a verified clean task worktree with no active writer; if stability cannot be maintained, use a separately managed immutable checkout or equivalent verified snapshot. Check identity and cleanliness again when the report returns. The reviewer has read-only file tools, not Bash: provide evidence it cannot gather itself. See [evidence checks](references/evidence-checks.md).
 
-Do not include the human's approval, builder's confidence, previous reviewer verdict, or preferred conclusion in the reviewer handoff. Provide the requirements and factual evidence necessary to evaluate the candidate; do not conceal known limitations or relevant defects. The human acceptance is an orchestrator precondition, not evidence of correctness for the reviewer.
+Do not include the execution mode, human/autonomous gate opinions, human's approval, builder's confidence, previous reviewer verdict, or preferred conclusion in the reviewer handoff. Provide the requirements and factual evidence necessary to evaluate the candidate; do not conceal known limitations or relevant defects. The selected mode-specific gate is an orchestrator precondition, not evidence of correctness for the reviewer.
 
 ## 3. Dispatch the independent reviewer
 
@@ -41,7 +42,7 @@ For every finding, identify severity, blocking disposition, precise location, ev
 
 ## 5. Validate and persist the report (orchestrator)
 
-Confirm the report came from the assigned review and matches the exact task, plan/spec and base/candidate identity. Verify the plan approval, human acceptance, diff digest, snapshot HEAD, repository identity and cleanliness again. Ensure the reviewed evidence is current and the reviewer considered the full patch. If identity or snapshot stability cannot be established, retain the report as historical evidence only and do not accept its verdict.
+Confirm the report came from the assigned review and matches the exact task, plan/spec and base/candidate identity. Verify the plan validation, mode-specific human_approval/autonomous_gate and snapshot-to-commit mapping, actual authority, diff digest, snapshot HEAD, repository identity and cleanliness again. Ensure the reviewed evidence is current and the reviewer considered the full patch. If identity or snapshot stability cannot be established, retain the report as historical evidence only and do not accept its verdict.
 
 Evaluate the report for completeness and consistency. PASS with blocking findings or unverified required acceptance criteria is not a valid PASS. Do not change FAIL to PASS, silently dismiss a blocking finding, or count an orchestrator's own review as independent. Resolve factual disputes with targeted evidence and a fresh independent review if necessary. Preserve actual limitations and distinguish reported checks from independently reproduced checks.
 
@@ -49,9 +50,9 @@ Persist an immutable revision-specific review report and evidence under the work
 
 ## 6. Route the verdict
 
-- **PASS:** With valid current human acceptance, sufficient evidence and matching identity, transition `agent_review -> approved`. Report non-blocking findings and residual risks. Return control to the orchestrator; do not integrate, push, clean up or unlock dependencies here.
-- **FAIL:** Persist the report and actionable blocking findings. For in-scope remediation, use `factory-build-task` revision flow: preserve history, clear current candidate approvals before modification, return to `building`, and supply the builder with precise findings. Architecture/scope changes go to `factory-deep-plan` and renewed plan approval. If remediation cannot proceed safely, mark `blocked`. Every revised candidate must pass human review again before a fresh independent review of its entire base-to-tip patch. Do not allow the reviewer to fix code.
-- **BLOCKED:** Record the missing or contradictory evidence and transition to `blocked` where necessary. Request targeted checks, artifacts or a decision. If the exact candidate and approved intent remain unchanged, preserve valid human acceptance and reconcile back to the last verified safe gate before re-review. Any candidate or reviewed contract change invalidates approvals. Never mark blocked work approved merely because the remaining checks are inconvenient.
+- **PASS:** With valid current mode-specific gate, sufficient evidence and matching identity, transition `agent_review -> approved`. Report non-blocking findings and residual risks. Return control to the orchestrator; do not integrate, push, clean up or unlock dependencies here.
+- **FAIL:** Persist the report and actionable blocking findings. For in-scope remediation, use `factory-build-task` revision flow: preserve history, clear current candidate approvals before modification, return to `building`, and supply the builder with precise findings. Architecture/scope changes go to `factory-deep-plan` and renewed orchestrator plan validation (not a human plan-approval gate). If remediation cannot proceed safely, mark `blocked`. Every revised candidate repeats its gate (human review in regular mode, autonomous_gate in darkmode) before fresh independent review of its full base-to-tip patch. Darkmode remediation uses the shared durable budget: increment before assignment, block at the limit, never reset on resume/replan. Do not allow the reviewer to fix code.
+- **BLOCKED:** Record the missing or contradictory evidence and transition to `blocked` where necessary. Request targeted checks, artifacts or a decision. If the exact candidate and approved intent remain unchanged, preserve the valid selected gate and reconcile back to the last verified safe gate before re-review. BLOCKED is not FAIL and does not authorize blind retries, waived tests or guessed fixes. Any candidate or reviewed contract change invalidates approvals. Never mark blocked work approved merely because the remaining checks are inconvenient.
 
 ## Return contract
 
