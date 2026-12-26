@@ -19,7 +19,6 @@ Read supporting skills in full when first needed, references when directed. Use 
 | `factory-protect-context` | Focused research and self-contained handoffs |
 | `factory-deep-plan` | Design, task decomposition, test specifications and orchestrator validation |
 | `factory-build-task` | Worktrees, builders, snapshots, mode-specific candidate commits and revisions |
-| `factory-verify` | Requirements-based task, integration and final-feature checks, real user flows and revision-bound evidence |
 | `factory-adversarial-review` | Fresh independent review after the selected task gate |
 | `factory-integrate-task` | Serialized exact-patch local integration and safe cleanup |
 | `factory-publish-feature` | Authorized final feature push and provider PR, distinct from local completion |
@@ -46,7 +45,7 @@ Establish the recorded non-default feature branch locally from the verified inte
 
 Follow [scheduler](references/scheduler.md). Reload/reconcile each authorized turn; consume actual completions and human feedback first; recompute dependency readiness and conflicts. Use one isolated worktree per builder. Respect human resource limits; absent limits, at most two concurrent safe builder assignments, or one when synchronous/uncertain. Worktree Git isolation is not a shared-service sandbox.
 
-Use `factory-verify` for requirements-based checks and real-flow evidence, including screenshots for UI changes. Builders always return verified uncommitted changes; the orchestrator validates evidence against the exact snapshot before either task gate. Follow the build skill's snapshot/candidate procedure:
+Builders always return verified uncommitted changes. Follow the build skill's snapshot/candidate procedure:
 - **Regular:** present the complete snapshot/worktree for lazygit, stop the task in human_review, then on genuine acceptance verify unchanged content and commit exactly that tree as orchestrator. Record acceptance-to-commit mapping.
 - **Darkmode:** after snapshot/required checks and startup-authority verification, commit that exact tree as orchestrator, record `autonomous_gate`, keep `human_approval` null, and go directly from building to agent_review. No per-task human acceptance request or invented approval.
 
@@ -64,7 +63,9 @@ Checkpoint before/after consequential actions using the existing single pending 
 
 ## 6. Complete locally, then deliver if authorized
 
-After all required tasks integrate, verify no unresolved required task/gate/operation/writer, current plan and exact feature tip, then use `factory-verify` to run feature-level checks and applicable real user flows, capturing final-tip evidence and screenshots. Persist feature_verification and completed only for that verified local result. Task-level checks alone are insufficient. Failed checks return to remediation/replanning, with the shared darkmode budget for originating corrective work.
+Follow [repository-local verification and PR proof](references/project-verification.md): discover applicable local skills during planning, reconcile them at final verification and run their relevant workflows against the final feature commit. Preserve inspected proof for the authorized PR; genuine absence does not block normal checks.
+
+After all required tasks integrate, verify no unresolved required task/gate/operation/writer, current plan and exact feature tip, then run feature-level checks, including applicable repository-local verification skills. Persist feature_verification and completed only for that verified local result. Task-level checks alone are insufficient. Failed checks return to remediation/replanning, with the shared darkmode budget for originating corrective work.
 
 For darkmode with verified scoped destination/authority, invoke factory-publish-feature: verify final tip/destination/checks again, push the designated feature ref without force, verify remote identity, create/recover the correctly targeted PR and report its real URL. Regular mode remains local unless separate explicit scoped publication authority is given. Publication has its own pending/pushed/delivered/blocked record; local completed is not delivered. Resume interrupted delivery without rebuilding completed tasks. Never merge/auto-complete the final PR, mutate issues, push the default branch or misrepresent pending CI. Archive only via persistent-state with delivery/resource accounting complete.
 

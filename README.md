@@ -82,6 +82,43 @@ binary and C# native libraries are exercised before replacing its installation.
 Checksums detect corrupted downloads, not a compromised GitHub account. The Bash
 installer also downloads and executes CodeHealth's upstream installer from `main`.
 
+## Create a project verification skill
+
+The self-contained [create-verification-skill prompt](pi-agent/prompts/create-verification-skill.md)
+inspects the application in your current repository and creates
+`.agents/skills/verify-<app>/` at that repository's root. The generated skill
+contains runnable, project-specific helpers for setup/startup, diagnostics,
+real CLI/API/UI scenarios, evidence capture and safe cleanup—not just testing
+advice. UI scenarios include screenshots and assertions; CLI scenarios check
+outputs, exit codes and side effects. Existing tooling is preferred, including
+Playwright and project-supported Aspire/container setup where applicable.
+
+After installing/updating cstack and reloading Pi, run in the target repository:
+
+```text
+/create-verification-skill
+/create-verification-skill Focus on the admin web app
+```
+
+The generator is a Pi prompt template, not an installed skill. Its generated
+project skills use portable Agent Skills instructions for both Pi and OpenCode
+and live in the shared `.agents/skills/` location. Reload/restart your agent as
+needed to discover them. The cstack installer still installs only into Pi's
+user configuration; it does not register an OpenCode command.
+
+The generator trials the produced harness against the real application and
+reports evidence and uncovered paths. Missing prerequisites or unsafe runtime
+access leave a clearly labeled draft, not a passing claim. Future agents use
+and extend the generated scenarios for new features. The factory discovers these
+repository-local skills during planning and runs applicable workflows against the
+final feature commit. Its authorized PR includes a **Verification proof** section
+with actual assertions/results, sanitized output and accessible artifact links
+when an approved publishing route exists. No local skill means normal checks
+continue; applicable failed or blocked verification is not reported as passing.
+Proof artifacts remain local unless upload is explicitly authorized or covered
+by an already approved repository mechanism. No additional tooling installation
+is implied.
+
 ## Using the factory
 
 Open Pi in the Git repository you want to work on. The factory needs the
@@ -101,14 +138,6 @@ reply `accept T001` or `revise T001 <feedback>`. After acceptance, the orchestra
 commits exactly the reviewed content, obtains independent review, and integrates
 into the local feature branch. It does not automatically push or create a PR.
 You can say `stop` to stop new actions and later resume the recorded workflow.
-
-`factory-verify` checks task snapshots, combined integration commits and the final
-feature against requirements. It runs relevant checks, exercises applicable real
-UI/API/CLI flows and captures revision-bound evidence, including screenshots for
-UI changes. Verification does not replace acceptance or independent review.
-Authorized PR publication includes results and applicable screenshots using
-reviewer-accessible uploaded URLs; missing upload capability blocks delivery,
-not an otherwise verified local completion.
 
 ### Darkmode
 

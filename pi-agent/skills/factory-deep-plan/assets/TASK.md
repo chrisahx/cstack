@@ -43,7 +43,6 @@ The orchestrator specifies all identified required behavioral cases before orche
 - Required commands/checks, expected results, and what they establish; use repository-supported commands verified during research or state what must be confirmed at dispatch.
 - Relevant regression tests, negative paths and combined-code checks where applicable.
 - Manual checks or environment prerequisites, if required.
-- `factory-verify`: applicable real UI/API/CLI user flow scenarios, observable outcomes, safe local/test resources and runtime prerequisites; screenshots for UI changes and other evidence artifacts. State justified non-applicability for non-behavioral work. Distinguish task checks from required combined/final feature checks.
 
 ## Review boundary and handoff
 - Explain why the resulting diff is one cohesive reviewable change.

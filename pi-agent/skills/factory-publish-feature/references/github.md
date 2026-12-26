@@ -14,7 +14,7 @@ Check success, all pages/results and exact repo/source/base/head identities, not
 
 ## Create and verify
 
-The main skill must first verify the pushed head using Git, finalize body bytes/digest and checkpoint PR intent. Include `factory-verify` results and applicable screenshots as reviewer-accessible uploaded image URLs in the body. `gh pr create --body-file` does not upload local images: verify a supported authenticated upload capability and resulting access separately, without inventing a CLI endpoint or hosting artifacts in product commits. If required uploads are unavailable, preserve evidence and report delivery blocked. On recovery verify existing body/artifact links; never silently edit an existing PR or duplicate it to make attachments match. For a new PR:
+The main skill must first verify the pushed head using Git, finalize body bytes/digest including its **Verification proof** section and checkpoint PR intent. Use inspected sanitized results from the repository-local skill report; local artifact paths are not GitHub attachments. `--body-file` submits text only and does not upload screenshots/logs. Include real accessible artifact URLs only through an explicitly authorized or already approved publishing mechanism; otherwise include bounded textual proof and disclose retained-local artifact limitations. For a new PR:
 
 ```bash
 gh pr create --repo "$REPOSITORY" --head "$FEATURE_BRANCH" --base "$TARGET_BRANCH" --title "$PR_TITLE" --body-file "$PR_BODY_FILE"
@@ -28,7 +28,7 @@ Query the returned ID using verified installed `gh pr view` JSON fields, e.g.:
 gh pr view "$PR_NUMBER" --repo "$REPOSITORY" --json number,url,state,headRefName,headRefOid,baseRefName,isCrossRepository,autoMergeRequest,body
 ```
 
-Verify active OPEN state, expected feature/target, exact tested head, same repository, matching workflow provenance and autoMergeRequest null. Recheck remote target/source refs and local feature integrity. If source/target changed or auto-merge is unexpectedly enabled, report blocked, not delivered. Record actual PR URL/number and lookup evidence. Report remote CI as pending/unverified unless actually queried and observed; do not enable auto-merge or execute `gh pr merge`.
+Verify active OPEN state, expected feature/target, exact tested head, same repository, matching workflow provenance and autoMergeRequest null. Verify the returned body retains the expected Verification proof content and actual artifact URLs as well as provenance; a PR URL alone does not establish that proof was delivered. Recheck remote target/source refs and local feature integrity. If source/target changed or auto-merge is unexpectedly enabled, report blocked, not delivered. Record actual PR URL/number and lookup evidence. Report remote CI as pending/unverified unless actually queried and observed; do not enable auto-merge or execute `gh pr merge`.
 
 ## Timeout or error
 

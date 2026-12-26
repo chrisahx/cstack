@@ -26,6 +26,8 @@ Use the provider reference to query **all states** by exact canonical repository
 
 If the PR was auto-merged or otherwise changed unexpectedly, report the actual external result and block; never undo remote history or silently claim the required unmerged delivery. If remote CI is pending/failed, say so and follow repository policy without inventing success or unbounded polling.
 
+Recover the exact journaled proof-bearing PR body and retained project-verification report/artifacts. Verify their bytes/digests, tested commit, plan and skill/input identities before reuse. Existing matching PR recovery must also confirm the expected proof section and any published artifact URLs; missing or changed proof blocks delivery rather than silently editing a PR or inventing evidence. Reconcile any uncertain authorized artifact upload before retrying it. Missing/stale local proof returns to final verification; it does not authorize rebuilding, duplicate PRs or remote edits outside scope.
+
 ## Checkpoint and resume
 
 Write immutable observed outcome/evidence before atomic canonical-state update. Clear pending intent only when reconciled. Preserve earlier records and actual request provenance; never fabricate human_approval in darkmode. Keep local completed distinct from publication pending/pushed/blocked/delivered. Missing credentials or provider errors do not require rebuilding already completed tasks. Resume delivery only while the exact feature, destination, target assumptions and scoped authority remain valid; changed content needs final re-verification and applicable task gates. Human pause/stop prevents initiating retries.
