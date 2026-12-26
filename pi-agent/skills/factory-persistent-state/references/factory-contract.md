@@ -71,7 +71,7 @@ Null means not established, never implicitly accepted. Store run IDs only when r
 
 `review_snapshot` records expected `head_commit`, complete `tree`, immutable binary-capable base-to-tree `patch_path`/`patch_sha256`, complete path/mode/object manifest reference, timestamp and evidence. Include intended new files, modes and deletions. Follow the build skill's snapshot procedure; capture without altering real index/HEAD. Preserve reconstructible content evidence so garbage collection of unreachable tree objects does not lose identity.
 
-`verification` references actual commands/outcomes/skips, TDD and CodeHealth evidence, and exact tested snapshot tree or candidate commit. Carry pre-commit evidence only with proven content equivalence; check commit-dependent behavior against the actual commit. Integration verification is distinct and tied to the resulting feature commit.
+`verification` references actual commands/outcomes/skips, TDD and CodeHealth evidence, `factory-verify` criterion/scenario results and screenshots/artifact paths where applicable, and exact tested snapshot tree or candidate commit. Carry pre-commit evidence only with proven content equivalence; check commit-dependent behavior against the actual commit. Integration verification is distinct and tied to the resulting feature commit. Store final `factory-verify` results and applicable real-flow artifacts through existing `feature_verification` evidence, not a new verification lifecycle or schema. Workers return artifacts/reports; only the orchestrator persists canonical evidence. Preserve artifact bytes before disposable worktree cleanup; publication attachment outcomes belong in `publication.evidence`, distinct from local passing checks.
 
 ## Mode-specific lifecycle and gates
 

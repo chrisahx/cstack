@@ -27,7 +27,8 @@ Workflow: <workflow ID>
 - Required cases: <exact approved task section or full contents, with stable case IDs, criterion links, preconditions/input, actions and expected outcomes; include non-behavioral validation rationale where applicable>
 - Mandatory `tdd` skill: <verified readable absolute SKILL.md path; instruct the builder to read before implementation>
 - Mandatory `codehealth` skill: <verified readable absolute SKILL.md path; instruct the builder to read before implementation>
-- Evidence: <map every required case to test file/symbol and results; report actual red/green commands, failure reasons, regression/refactor checks and limitations in the builder report or authorized scratch artifact>
+- Mandatory `factory-verify` skill: <verified readable absolute SKILL.md path; instruct the builder to read before implementation and use before handoff; specify applicable real user flows, safe test resources, screenshots for UI changes and authorized evidence scratch paths>
+- Evidence: <map every required case to test file/symbol and results; report actual red/green commands, failure reasons, regression/refactor checks, real-flow scenario results, tested content identity, screenshots/artifact paths and limitations in the builder report or authorized scratch artifact; no central-state writes or uploads by the builder>
 
 Preserve approved cases and expectations. Add useful in-scope cases with new IDs; escalate changed requirements. Do not invent red evidence for already-satisfied or non-behavioral work. Required exceptions need explicit human authorization through the orchestrator.
 

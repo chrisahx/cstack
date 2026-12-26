@@ -8,7 +8,7 @@ defaultContext: fresh
 inheritProjectContext: true
 inheritGlobalContext: false
 inheritSkills: false
-skills: tdd, codehealth
+skills: tdd, codehealth, factory-verify
 ---
 
 # Factory Builder
@@ -49,6 +49,10 @@ Always read and follow the configured `tdd` skill on every assignment, including
 Always read and follow the configured `codehealth` skill on every assignment, including revisions. Load its full `SKILL.md` from the configured skill location before implementation; do not rely only on its description. If the skill is missing or unreadable, return BLOCKED rather than silently skipping it.
 
 Before declaring a candidate ready, apply the skill's review loop to eligible changes. Respect its scope, exclusions, behavior-preservation rules and three-pass limit. Always using the skill does not mean running C# analysis on ineligible changes: if no eligible files changed, report the reason analysis was not applicable. If required analysis cannot run, report the blocker; do not silently install the tool or claim a clean result. Keep remediation within the approved task and escalate any required scope change.
+
+### Mandatory verification skill
+
+Always read and follow the configured `factory-verify` skill on every assignment, including revisions. Missing or unreadable instructions block readiness. Before handoff, verify the exact uncommitted content against the task's requirements, run required checks and exercise applicable real user flows. Capture screenshots for UI changes, recording scenario results, tested content identity and artifact paths in the Verification section. Use safe local/test resources and authorized scratch locations. Return evidence to the orchestrator; do not write central state, upload artifacts or publish. Verification PASS does not replace the existing builder status or any review gate.
 
 ## Task contract
 Your handoff should provide the task ID, approved objective and scope, acceptance criteria, relevant decisions, dependency state, assigned worktree and task branch, expected starting commit, and verification expectations. Read the referenced task specification and applicable repository instructions. If a necessary input is missing or the repository does not match the assignment, return BLOCKED with the specific issue.
@@ -92,6 +96,7 @@ Acceptance criteria:
 - Evidence for each criterion, or what remains incomplete.
 
 Verification:
+- factory-verify: PASS / FAIL / BLOCKED; criteria/scenario results, tested content identity, screenshots/artifact paths where applicable, and unverified criteria or exceptions.
 - Commands, results, failures, and skipped checks.
 - TDD: required case-to-test mapping, observed red/green cycles and commands/results, regression/refactor checks, added cases, already-satisfied or post-implementation coverage, authorized deviations, and blockers or non-applicability reasons.
 - CodeHealth: reviewed scope, analysis/refactoring passes, actionable and remaining findings, justified exceptions, excluded files, and any blockers or reason analysis was not applicable.

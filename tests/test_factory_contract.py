@@ -137,6 +137,48 @@ class PublicationTests(unittest.TestCase):
             self.assertTrue(phrase in recovery, phrase)
 
 
+class VerificationTests(unittest.TestCase):
+    def test_verification_is_composed_at_task_integration_and_completion(self):
+        for name in ("factory-engineering-workflow", "factory-build-task",
+                     "factory-integrate-task", "factory-publish-feature"):
+            with self.subTest(skill=name):
+                self.assertIn("factory-verify", skill(name))
+        completion = skill("factory-engineering-workflow", "references/recovery-completion.md")
+        self.assertIn("factory-verify", completion)
+        self.assertIn("feature_verification", completion)
+
+    def test_builder_receives_explicit_verification_skill_and_reports_evidence(self):
+        agent = (ROOT / "pi-agent/agents/factory-builder.md").read_text()
+        self.assertIn("skills: tdd, codehealth, factory-verify", agent)
+        for text in (agent, skill("factory-build-task", "assets/HANDOFF.md"),
+                     skill("factory-build-task", "references/builder-execution.md")):
+            self.assertIn("factory-verify", text)
+            self.assertIn("screenshots", text)
+
+    def test_verification_preserves_roles_identity_and_gates(self):
+        text = skill("factory-verify")
+        for required in ("name: factory-verify", "PASS", "FAIL", "BLOCKED",
+                         "original requirements", "uncommitted", "screenshots",
+                         "production", "sole writer", "read-only", "factory-build-task",
+                         "feature_verification", "human-authorized exception",
+                         "not a pass", "factory-publish-feature"):
+            self.assertIn(required, text)
+
+    def test_plan_specifies_real_flow_and_artifact_expectations(self):
+        text = skill("factory-deep-plan", "assets/TASK.md")
+        for required in ("factory-verify", "user flow", "screenshots", "safe"):
+            self.assertIn(required, text)
+
+    def test_publication_uses_accessible_evidence_and_blocks_missing_attachments(self):
+        text = skill("factory-publish-feature")
+        for required in ("factory-verify", "screenshots", "uploaded URLs",
+                         "local paths", "blocked", "publication.evidence"):
+            self.assertIn(required, text)
+        github = skill("factory-publish-feature", "references/github.md")
+        self.assertIn("screenshots", github)
+        self.assertIn("upload", github)
+
+
 class ResourceTests(unittest.TestCase):
     def test_skill_frontmatter_and_links(self):
         for path in sorted(SKILLS.glob("factory-*/**/*.md")):

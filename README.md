@@ -102,6 +102,14 @@ commits exactly the reviewed content, obtains independent review, and integrates
 into the local feature branch. It does not automatically push or create a PR.
 You can say `stop` to stop new actions and later resume the recorded workflow.
 
+`factory-verify` checks task snapshots, combined integration commits and the final
+feature against requirements. It runs relevant checks, exercises applicable real
+UI/API/CLI flows and captures revision-bound evidence, including screenshots for
+UI changes. Verification does not replace acceptance or independent review.
+Authorized PR publication includes results and applicable screenshots using
+reviewer-accessible uploaded URLs; missing upload capability blocks delivery,
+not an otherwise verified local completion.
+
 ### Darkmode
 
 Opt in explicitly for a new workflow, using an objective, GitHub issue or Azure

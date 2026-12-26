@@ -14,7 +14,7 @@ Check success, all pages/results and exact repo/source/base/head identities, not
 
 ## Create and verify
 
-The main skill must first verify the pushed head using Git, finalize body bytes/digest and checkpoint PR intent. For a new PR:
+The main skill must first verify the pushed head using Git, finalize body bytes/digest and checkpoint PR intent. Include `factory-verify` results and applicable screenshots as reviewer-accessible uploaded image URLs in the body. `gh pr create --body-file` does not upload local images: verify a supported authenticated upload capability and resulting access separately, without inventing a CLI endpoint or hosting artifacts in product commits. If required uploads are unavailable, preserve evidence and report delivery blocked. On recovery verify existing body/artifact links; never silently edit an existing PR or duplicate it to make attachments match. For a new PR:
 
 ```bash
 gh pr create --repo "$REPOSITORY" --head "$FEATURE_BRANCH" --base "$TARGET_BRANCH" --title "$PR_TITLE" --body-file "$PR_BODY_FILE"
