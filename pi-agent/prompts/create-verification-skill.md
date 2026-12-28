@@ -13,7 +13,7 @@ Read and understand the current repository, then create or update a skill that f
 
 ## Understand the project
 
-Read repository instructions, relevant source and documentation, startup configuration and existing tests. Discover how the application is built, run and used, and which tools can verify its real behavior. Reuse existing test and automation tooling rather than introducing a new stack. Ask only when the target or expected behavior is materially unclear, or when credentials, dependencies or permissions are missing.
+Read repository instructions, relevant source and documentation, startup configuration and existing tests. Discover how the application is built, run and used, and which tools can verify its real behavior. Trace the full local startup path, including runtime versions, environment configuration, backing services, database initialization and seed data, authentication and any required background processes. Reuse existing test and automation tooling rather than introducing a new stack. Ask only when the target or expected behavior is materially unclear, or when credentials, dependencies or permissions are missing.
 
 ## Build the skill
 
@@ -37,6 +37,19 @@ Put newly generated helpers inside the skill's own `scripts/` folder, not `/scri
 
 In `SKILL.md`, explain when to use the skill, prerequisites, exact commands from the repository root, how to select or adapt checks for a change, where proof is saved and how to clean up. Follow the active agent's skill format, with a matching `name` and concise `description` in YAML frontmatter.
 
+### Document how to run the project locally
+
+Include a dedicated, ordered local-run guide in `SKILL.md` that a future agent can follow from a fresh checkout through a usable application, not just a test command or a link to another document. Use exact repository-root commands and real configuration names discovered in the repository. Cover each applicable item below, and explicitly mark items that are not required:
+
+1. **Prerequisites and setup:** required runtimes and versions, package managers, local tools, dependency installation commands and any one-time setup. Document commands even when running them requires authorization.
+2. **Local configuration:** which example environment files to copy, where configuration belongs, required variables and how to obtain or generate safe local values. Identify secrets that must be supplied by the user without printing or committing them. Do not invent credentials or configuration values.
+3. **Database and backing services:** how to start local databases, caches, queues, emulators or containers; the local connection configuration; readiness checks; and the exact migration/schema initialization commands in the correct order. Explain whether seed data is required, how to create it using existing safe scripts or fixtures, what records the verification flow needs and how to confirm they exist. Distinguish a fresh database from an already initialized one; flag destructive or non-idempotent commands and never run them against shared or production resources.
+4. **Authentication and authorization:** whether login is required, how to configure local auth or a supported development identity provider, how to provision a local test user and required roles or permissions, and how to sign in for manual and automated verification. Explain any required callbacks, redirects, sessions or tokens without exposing secrets. Use only supported local/test auth flows; do not introduce an authentication bypass. State any external account, credential or permission that blocks local use.
+5. **Application startup:** exact commands for every required process, including frontend, backend and workers; their execution order; whether commands run in separate terminals or the background; expected ports and local URLs; and concrete readiness checks. Explain how to reach a usable screen or endpoint, including login and any required initial data, rather than treating a listening port as sufficient.
+6. **Shutdown and reset:** how to stop processes and services started for the local run, what state persists, and how to safely reset only isolated local/test data if needed. Keep destructive reset steps optional and clearly labeled.
+
+Keep this guide self-contained for the normal local workflow. Links to repository documentation may provide extra context but must not replace the actual steps. Clearly distinguish steps you executed successfully from repository-documented but unverified steps, and identify missing prerequisites or unsupported local flows instead of guessing. Make the verification command either reuse this documented running environment or start the required components itself, and state which approach it uses.
+
 Provide a simple runnable command that verifies relevant behavior and accepts an explicit output directory for proof. Use the project's available runtime and keep the scripts reusable rather than hard-coding only today's change. Document how future agents can add or adjust checks for new features, bug fixes and refactors without building a general-purpose framework.
 
 ## Verify behavior and capture proof
@@ -52,6 +65,6 @@ Keep execution bounded with timeouts. Use isolated local/test resources, track a
 
 ## Try it and hand it off
 
-Run the generated workflow against at least one real relevant behavior, inspect the proof and confirm cleanup leaves the artifacts intact. Check that a safe failed assertion or missing prerequisite produces a nonzero result. Fix problems in the generated scripts and rerun affected checks. If execution is unavailable or unsafe, label the skill as a draft and state exactly what remains unverified; do not invent successful results.
+Follow the documented local-run guide to bring up the application, including applicable database initialization, seed data and authentication, subject to the authorization and safety constraints above. Confirm the application is usable through its real interface, not merely that its processes started. Run the generated workflow against at least one real relevant behavior, inspect the proof and confirm cleanup leaves the artifacts intact. Check that a safe failed assertion or missing prerequisite produces a nonzero result. Fix problems in the generated scripts and rerun affected checks. If execution is unavailable or unsafe, label the skill as a draft and state exactly what remains unverified; do not invent successful results.
 
 Return the skill path, exact rerun command, prerequisites, actual verification results, proof paths and any limitations. Proof is local by default: future agents can use it in a PR or handoff with the user's authorization. The skill should tell them to run relevant checks on their final changes, inspect the artifacts and report only what was actually verified. It complements existing tests and review rather than replacing them.
