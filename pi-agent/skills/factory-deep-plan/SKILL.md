@@ -18,6 +18,10 @@ Planning is not implementation. Do not edit product code, dispatch builders, int
 
 ## 2. Research the existing system
 
+Use the current source code and executable tests as the documentation for the existing system. Establish behavior, interfaces, invariants, and conventions by inspecting implementation and tests. Before proposing a design, inspect the nearest behaviorally or architecturally analogous implementations and their tests. Cite the source examples that informed your approach, or state when no suitable analogue exists.
+
+Repository instructions and approved task requirements remain binding. Distinguish current implemented behavior from intended behavior; existing code may contain defects.
+
 - Identify the information needed to decide the design: relevant architecture, execution paths, interfaces, data model, invariants, dependencies, tests, and operational constraints.
 - Reuse verified findings where still applicable. Load `factory-protect-context` and delegate independent, narrowly scoped investigations to `factory-researcher` when useful. Use the actual installed harness interface; never invent agent runs or assume access to tools. Inspect critical files and verify consequential claims yourself.
 - Investigate conflicting evidence, failure paths, and uncertainty. Record repository-relative paths, symbols, and relevant snapshot identity. Avoid raw source dumps and exhaustive exploration without a decision to inform.

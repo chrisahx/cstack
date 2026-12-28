@@ -30,6 +30,10 @@ Use [the research handoff template](references/research-handoff.md) as needed. P
 - Only relevant background, known facts, constraints, and references to accessible artifacts.
 - Required evidence, uncertainties to investigate, and the expected concise report.
 
+Require researchers to use current source code and executable tests as the documentation for the existing system. For design or implementation research, include inspection of the nearest behaviorally or architecturally analogous implementations and their tests. Require concrete source references, an explanation of which patterns apply and which do not, and disclosure when no suitable analogue exists. Reuse snapshot-valid findings rather than repeating inspection unnecessarily.
+
+Repository instructions and approved task requirements remain binding. Distinguish current implemented behavior from intended behavior; existing code may contain defects.
+
 Trust the researcher's judgment within the assignment. Avoid prescribing every search step. Request evidence rather than confirmation of a preferred answer. Do not grant write or shell access to `factory-researcher`; its existing tools are `read`, `grep`, `find`, and `ls`. If commands or test execution are necessary, use an authorized role or narrowly scoped direct inspection; never silently expand permissions or send unrelated implementation work to a builder. Never claim a subagent ran unless the harness actually reports it.
 
 If delegation is unavailable, perform proportionate direct research using targeted reads and searches. Disclose the limitation; do not fabricate an independent agent report. This fallback does not waive independent-review or worktree requirements in other skills.
